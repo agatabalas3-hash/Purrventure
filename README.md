@@ -2,7 +2,7 @@
 
 A 2D side-scrolling platformer made in Unity, with a cat as the player character.
 
-- **Engine:** Unity 2019.3.4f1
+- **Engine:** Unity 6 (6000.0.85f2)
 - **Large files:** sprites and audio are stored with Git LFS. Install it before cloning: `git lfs install`.
 
 ## AI usage disclosure
