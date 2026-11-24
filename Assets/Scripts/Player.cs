@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
@@ -22,6 +23,8 @@ public class Player : MonoBehaviour
     private bool _isGrounded = false;
     private bool _isMoving = false;
     private float _moveHorizontal;
+    private InputAction _moveAction;
+    private InputAction _jumpAction;
 
     private void Awake()
     {
@@ -29,6 +32,8 @@ public class Player : MonoBehaviour
         _rigidbody = GetComponent<Rigidbody2D>();
         _animator = GetComponent<Animator>();
         _spriteRenderer = GetComponent<SpriteRenderer>();
+        _moveAction = InputSystem.actions.FindAction("Player/Move", true);
+        _jumpAction = InputSystem.actions.FindAction("Player/Jump", true);
     }
     // Start is called before the first frame update
     void Start()
@@ -39,31 +44,31 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _moveHorizontal = Input.GetAxisRaw("Horizontal");
+        _moveHorizontal = _moveAction.ReadValue<Vector2>().x;
         _isMoving = (_moveHorizontal != 0);
         _isGrounded = Physics2D.CircleCast(transform.position, radius, Vector3.down, groundRayDist, groundLayer);
-        if(Input.GetButtonDown("Jump") && _isGrounded == true)
+        if(_jumpAction.WasPressedThisFrame() && _isGrounded == true)
         {
-            jump();
+            Jump();
         }
 
         _animator.SetBool("isMoving", _isMoving);
         _animator.SetBool("isGrounded", _isGrounded);
 
-        flip(_moveHorizontal);
+        Flip(_moveHorizontal);
     }
 
     void FixedUpdate()
     {
-        _rigidbody.velocity = new Vector2(_moveHorizontal * speed, _rigidbody.velocity.y);
+        _rigidbody.linearVelocity = new Vector2(_moveHorizontal * speed, _rigidbody.linearVelocity.y);
     }
 
-    public void jump()
+    public void Jump()
     {
-        _rigidbody.velocity = Vector2.up * jumpForce;
+        _rigidbody.linearVelocity = Vector2.up * jumpForce;
     }
 
-    private void flip(float _xValue)
+    private void Flip(float _xValue)
     {
         float localScaleX = transform.localScale.x;
         if (_xValue < 0)
@@ -80,6 +85,6 @@ public class Player : MonoBehaviour
 
     void OnDestroy()
     {
-        playerInstance = null;
+        if (playerInstance == this) playerInstance = null;
     }
 }
