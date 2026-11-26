@@ -1,21 +1,20 @@
 # Purrventure
 
-A 2D side-scrolling platformer made in Unity, with a cat as the player character.
+Purrventure is a 2D side-scrolling platformer made in Unity. The player character is a cat.
 
 - **Engine:** Unity 6 (6000.0.85f2)
-- **Large files:** sprites and audio are stored with Git LFS. Install it before cloning: `git lfs install`.
+- **Large files:** sprites and audio are stored with Git LFS. Please install it before cloning: `git lfs install`.
 
 ## AI usage disclosure
 
-I use [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant, for this repository. Its role is limited to:
+I use [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant, in this repository. Its role is limited to two areas.
 
-- **Repository management:** setting up git, writing commit messages, making commits and pushing.
-- **Automated tests:** writing and maintaining test code (planned).
+**Repository management.** Claude sets up git, writes commit messages, makes commits and pushes them.
 
-Claude has **no part in the game itself**. I design and write all of these myself:
+**Automated tests.** I create the tests together with Claude. Claude drafts test code and test cases, and I review them, change them and decide what is tested and how. The tests are still in progress, and the final decisions about them are mine.
 
-- game code (for example `Assets/Scripts/`)
-- scenes, prefabs, animations and other game assets
-- game design and level design
+**The game itself is my own work.** I design and write the game code (for example `Assets/Scripts/`), the scenes, prefabs, animations and other game assets. The game design and level design are also mine.
 
-Commits made through Claude carry a `Co-Authored-By: Claude` line, which is why Claude shows up as a co-author on GitHub. That line means Claude ran the git operation. It does not mean Claude wrote the game content in that commit.
+**Learning support.** Alongside the courses I take, I also use Claude as an additional tutor. Claude explains and advises, but it is not responsible for the game code. The code is written and maintained by me.
+
+Commits made through Claude carry a `Co-Authored-By: Claude` line, so Claude shows up as a co-author on GitHub. In most commits, this line means that Claude ran the git operation. It does not mean that Claude wrote the game content in that commit. In commits with tests, it means that the tests were made together, as described above.
