@@ -550,6 +550,7 @@ MonoBehaviour:
   isImmune: 0
   speed: 5
   jumpForce: 7
+  longIdleTime: 5
   immuneTimeCnt: 0
   immuneTime: 0.5
   groundLayer:
