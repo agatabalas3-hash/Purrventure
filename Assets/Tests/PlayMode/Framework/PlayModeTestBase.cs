@@ -16,6 +16,9 @@ namespace Purrventure.Tests
         protected VirtualKeyboard Keyboard;
         protected PlayerActor Player;
 
+        /// <summary>Game time when the scene finished loading. The game's timers cannot be older than this.</summary>
+        protected float SceneLoadedTime;
+
         /// <summary>Smoke tests set this to false, because they check the start-up itself.</summary>
         protected virtual bool SettlePlayerBeforeTest => true;
 
@@ -24,6 +27,7 @@ namespace Purrventure.Tests
         {
             Keyboard = new VirtualKeyboard();
             yield return LoadScene();
+            SceneLoadedTime = Time.time;
             Player = new PlayerActor(FindObject(TestConfig.PlayerName), Keyboard);
 
             if (SettlePlayerBeforeTest)

@@ -7,12 +7,12 @@ using UnityEngine.TestTools;
 namespace Purrventure.Tests
 {
     /// <summary>MOV: walking left and right (P1).</summary>
-    [Category("P1")]
-    [Category("Movement")]
+    [Category(TestCategories.P1)]
+    [Category(TestCategories.Movement)]
     public class MovementTests : PlayModeTestBase
     {
-        private const int Right = 1;
-        private const int Left = -1;
+        private const int Right = PlayerActor.Right;
+        private const int Left = PlayerActor.Left;
 
         public struct MoveCase
         {
@@ -43,11 +43,11 @@ namespace Purrventure.Tests
             Vector2 start = Player.Position;
             float speed = Player.Speed;
 
-            yield return Keyboard.Hold(move.Key);
+            yield return Player.StartMoving(move.Key);
             yield return new WaitForSeconds(TestConfig.HoldSeconds);
             Vector2 velocity = Player.Velocity;   // read while the key is still down
             Vector2 end = Player.Position;
-            yield return Keyboard.Release(move.Key);
+            yield return Player.StopMoving(move.Key);
 
             string direction = move.Direction == Right ? "right" : "left";
             Assert.Greater((end.x - start.x) * move.Direction, 0f, $"the cat did not move {direction}");
@@ -59,7 +59,7 @@ namespace Purrventure.Tests
         [UnityTest]
         public IEnumerator MOV02_PlayerStopsWhenKeyReleased()
         {
-            yield return Player.Move(Key.D, TestConfig.HoldSeconds);
+            yield return Player.Move(PlayerActor.RightKey, TestConfig.HoldSeconds);
             yield return new WaitForSeconds(TestConfig.ReleaseWait);
 
             Assert.AreEqual(0f, Player.Velocity.x, TestConfig.VelocityZero, "linearVelocity.x is not 0");
@@ -72,19 +72,19 @@ namespace Purrventure.Tests
         [UnityTest]
         public IEnumerator MOV03_SpriteFacesMovementDirection()
         {
-            yield return Keyboard.Hold(Key.A);
+            yield return Player.StartMoving(PlayerActor.LeftKey);
             yield return new WaitForSeconds(TestConfig.HoldSeconds);
             Assert.AreEqual(Left, Player.Facing, "not facing left while moving left");
-            yield return Keyboard.Release(Key.A);
+            yield return Player.StopMoving(PlayerActor.LeftKey);
             yield return new WaitForSeconds(TestConfig.FacingCheck);
-            Assert.AreEqual(Left, Player.Facing, "facing changed after releasing A");
+            Assert.AreEqual(Left, Player.Facing, $"facing changed after releasing {PlayerActor.LeftKey}");
 
-            yield return Keyboard.Hold(Key.D);
+            yield return Player.StartMoving(PlayerActor.RightKey);
             yield return new WaitForSeconds(TestConfig.HoldSeconds);
             Assert.AreEqual(Right, Player.Facing, "not facing right while moving right");
-            yield return Keyboard.Release(Key.D);
+            yield return Player.StopMoving(PlayerActor.RightKey);
             yield return new WaitForSeconds(TestConfig.FacingCheck);
-            Assert.AreEqual(Right, Player.Facing, "facing changed after releasing D");
+            Assert.AreEqual(Right, Player.Facing, $"facing changed after releasing {PlayerActor.RightKey}");
         }
     }
 }

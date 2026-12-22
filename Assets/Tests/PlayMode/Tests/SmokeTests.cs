@@ -7,8 +7,8 @@ using UnityEngine.TestTools;
 namespace Purrventure.Tests
 {
     /// <summary>SMK: is the game still playable? (P1)</summary>
-    [Category("P1")]
-    [Category("Smoke")]
+    [Category(TestCategories.P1)]
+    [Category(TestCategories.Smoke)]
     public class SmokeTests : PlayModeTestBase
     {
         protected override bool SettlePlayerBeforeTest => false;
